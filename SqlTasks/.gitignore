@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+server.log
+server.err
+repo/
+task.docx
+.multitool/
+src/SqlTasks.WebServer/appsettings.json
