@@ -1,5 +1,5 @@
 git clone https://github.com/PrettyKillah67696969/dermo.git
-cd dermo/WebServer
+cd dermo/Web
 dotnet run
 
 В Postman: POST http://localhost:8080/ → сайт.
