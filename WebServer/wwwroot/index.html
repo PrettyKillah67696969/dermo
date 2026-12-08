@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form1</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #FFE4B5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .win {
+    background: #FFE4B5;
+    border: 2px solid #D2B48C;
+    border-radius: 4px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.25);
+    padding: 40px;
+    width: 420px;
+  }
+  .win h1 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .row { margin-bottom: 18px; }
+  .row label {
+    display: block;
+    background: #F4A460;
+    color: #333;
+    padding: 6px 10px;
+    font-size: 15px;
+    margin-bottom: 6px;
+    border: 1px solid #E08B3D;
+    width: fit-content;
+  }
+  .row input[type="text"], .row input[type="password"] {
+    width: 100%;
+    background: #F0E68C;
+    border: 2px solid #D2B48C;
+    padding: 8px 10px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+  .row input:focus { border-color: #A0522D; }
+  button {
+    background: #F4A460;
+    border: 1px solid #E08B3D;
+    color: #333;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: #E08B3D; }
+  button:active { background: #C9742F; }
+  .btnright { display: flex; justify-content: flex-end; margin-top: 22px; }
+  .error { color: #B22222; font-size: 13px; margin-top: 12px; min-height: 18px; }
+  .hidden { display: none; }
+  /* ===== Форма задач (как Form2) ===== */
+  .win2 {
+    background: #DEB887;
+    border: 2px solid #C09A6C;
+    border-radius: 4px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.25);
+    padding: 24px;
+    width: 880px;
+    display: flex;
+    gap: 20px;
+  }
+  .tablewrap {
+    flex: 1;
+    background: #FAF0E6;
+    border: 2px solid #C09A6C;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .tablehead {
+    display: flex;
+    background: #C09A6C;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  .tablehead span { flex: 1; }
+  .tablehead span.idx { flex: 0 0 46px; }
+  .tbody {
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .trow {
+    display: flex;
+    padding: 8px 12px;
+    border-bottom: 1px solid #E3CFB6;
+    font-size: 14px;
+    gap: 10px;
+  }
+  .trow:nth-child(even) { background: #F4E8D8; }
+  .trow:hover { background: #EAD9C2; }
+  .trow .idx { flex: 0 0 40px; color: #8B7355; }
+  .trow input.ename { flex: 0 0 28%; background: #FFF8DC; border: 1px solid #D2B48C; padding: 4px 6px; font-size: 13px; font-family: inherit; }
+  .trow input.etext { flex: 1; background: #FFF8DC; border: 1px solid #D2B48C; padding: 4px 6px; font-size: 13px; font-family: inherit; margin-right: 14px; }
+  .trow .edate { flex: 0 0 150px; color: #8B7355; font-size: 12px; padding-top: 4px; white-space: nowrap; }
+  .side { display: flex; flex-direction: column; gap: 12px; width: 120px; }
+  .side button { width: 100%; padding: 12px 8px; font-size: 14px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <!-- Форма входа (как Form1) -->
+  <div id="loginPage" class="win">
+    <h1>Вход</h1>
+    <div class="row">
+      <label for="login">login</label>
+      <input type="text" id="login" autocomplete="username" />
+    </div>
+    <div class="row">
+      <label for="password">password</label>
+      <input type="password" id="password" autocomplete="current-password" />
+    </div>
+    <div class="btnright">
+      <button id="loginBtn">Войти</button>
+    </div>
+    <div id="loginError" class="error"></div>
+  </div>
+
+  <!-- Форма задач (как Form2) -->
+  <div id="todoPage" class="win2 hidden">
+    <div class="tablewrap">
+      <div class="tablehead">
+        <span class="idx">№</span>
+        <span>name</span>
+        <span>text</span>
+        <span>created_at</span>
+      </div>
+      <div class="tbody" id="todoList"></div>
+    </div>
+    <div class="side">
+      <button id="saveBtn">Save</button>
+      <button id="addBtn">ADD</button>
+      <button id="delBtn">Deleted</button>
+      <button id="changeBtn">Change</button>
+      <button id="logoutBtn" style="margin-top:auto;">Выйти</button>
+    </div>
+  </div>
+
+  <div id="addEditor" class="win hidden">
+    <h1>Новая задача</h1>
+    <div class="row">
+      <label for="newName">name</label>
+      <input type="text" id="newName" />
+    </div>
+    <div class="row">
+      <label for="newText">text</label>
+      <input type="text" id="newText" />
+    </div>
+    <div class="btnright">
+      <button id="addOkBtn">OK</button>
+      <button id="addCancelBtn" style="margin-left:8px;">Отмена</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const API = '';
+  let token = null;
+  let todos = [];
+
+  const loginPage = document.getElementById('loginPage');
+  const todoPage = document.getElementById('todoPage');
+  const addEditor = document.getElementById('addEditor');
+  const loginError = document.getElementById('loginError');
+
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('password').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+
+  async function doLogin() {
+    loginError.textContent = '';
+    const login = document.getElementById('login').value.trim();
+    const password = document.getElementById('password').value.trim();
+    if (!login || !password) { loginError.textContent = 'Введи логин и пароль'; return; }
+    try {
+      const res = await fetch(API + '/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ login: login, password: password })
+      });
+      const data = await res.json();
+      if (!res.ok) { loginError.textContent = data.error || 'Ошибка входа'; return; }
+      token = data.token;
+      loginPage.classList.add('hidden');
+      addEditor.classList.add('hidden');
+      todoPage.classList.remove('hidden');
+      loadTodos();
+    } catch (e) {
+      loginError.textContent = 'Сервер недоступен';
+    }
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    token = null;
+    todoPage.classList.add('hidden');
+    loginPage.classList.remove('hidden');
+    document.getElementById('password').value = '';
+  });
+
+  function selectedRows() {
+    return Array.prototype.slice.call(document.querySelectorAll('.trow')).filter(function (r) { return r.classList.contains('sel'); });
+  }
+
+  document.getElementById('todoList').addEventListener('click', function (e) {
+    var row = e.target.closest ? e.target.closest('.trow') : null;
+    if (!row) return;
+    document.querySelectorAll('.trow.sel').forEach(function (r) { r.classList.remove('sel'); });
+    row.classList.add('sel');
+  });
+
+  async function loadTodos() {
+    try {
+      const res = await fetch(API + '/api/todos', { headers: { 'Authorization': 'Bearer ' + token } });
+      if (res.status === 401) {
+        token = null;
+        todoPage.classList.add('hidden');
+        loginPage.classList.remove('hidden');
+        loginError.textContent = 'Сессия истекла, войди снова';
+        return;
+      }
+      if (!res.ok) return;
+      todos = await res.json();
+      renderTodos();
+    } catch (e) { alert('Сервер недоступен'); }
+  }
+
+  function renderTodos() {
+    const list = document.getElementById('todoList');
+    list.innerHTML = '';
+    todos.forEach(function (t, i) {
+      const row = document.createElement('div');
+      row.className = 'trow';
+      row.dataset.id = t.id;
+
+      const idx = document.createElement('span');
+      idx.className = 'idx';
+      idx.textContent = (i + 1) + '.';
+
+      const name = document.createElement('input');
+      name.className = 'ename';
+      name.value = t.name || '';
+
+      const text = document.createElement('input');
+      text.className = 'etext';
+      text.value = t.text || '';
+
+      const date = document.createElement('span');
+      date.className = 'edate';
+      date.textContent = t.createdAt || '';
+
+      row.appendChild(idx);
+      row.appendChild(name);
+      row.appendChild(text);
+      row.appendChild(date);
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('addBtn').addEventListener('click', function () {
+    document.getElementById('newName').value = '';
+    document.getElementById('newText').value = '';
+    addEditor.classList.remove('hidden');
+  });
+
+  document.getElementById('addCancelBtn').addEventListener('click', function () {
+    addEditor.classList.add('hidden');
+  });
+
+  document.getElementById('addOkBtn').addEventListener('click', async function () {
+    const name = document.getElementById('newName').value.trim();
+    if (!name) { alert('Введи name'); return; }
+    const text = document.getElementById('newText').value.trim();
+    try {
+      const res = await fetch(API + '/api/todos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ name: name, text: text })
+      });
+      if (!res.ok) { alert('Не удалось добавить'); return; }
+      addEditor.classList.add('hidden');
+      loadTodos();
+    } catch (e) { alert('Сервер недоступен'); }
+  });
+
+  document.getElementById('changeBtn').addEventListener('click', function () {
+    const sel = selectedRows();
+    if (sel.length === 0) { alert('Выбери строку!'); return; }
+    const row = sel[0];
+    const name = row.querySelector('.ename').value.trim();
+    if (!name) { alert('Введи name'); return; }
+    const text = row.querySelector('.etext').value.trim();
+    saveRow(row.dataset.id, name, text);
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    const rows = document.querySelectorAll('.trow');
+    if (rows.length === 0) { alert('Таблица пуста!'); return; }
+    const updates = [];
+    rows.forEach(function (r) {
+      updates.push({ id: r.dataset.id, name: r.querySelector('.ename').value.trim(), text: r.querySelector('.etext').value.trim() });
+    });
+    Promise.all(updates.map(function (u) { return saveRow(u.id, u.name, u.text, true); }))
+      .then(function () { alert('Изменения сохранены!'); loadTodos(); })
+      .catch(function () { alert('Ошибка сохранения'); });
+  });
+
+  async function saveRow(id, name, text) {
+    const res = await fetch(API + '/api/todos/' + id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+      body: JSON.stringify({ name: name, text: text })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  document.getElementById('delBtn').addEventListener('click', function () {
+    const sel = selectedRows();
+    if (sel.length === 0) { alert('Выбери строку!'); return; }
+    const id = sel[0].dataset.id;
+    fetch(API + '/api/todos/' + id, {
+      method: 'DELETE',
+      headers: { 'Authorization': 'Bearer ' + token }
+    })
+      .then(function (res) { if (res.ok) loadTodos(); })
+      .catch(function () { });
+  });
+})();
+</script>
+</body>
+</html>

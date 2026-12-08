@@ -1,0 +1,6 @@
+git clone https://github.com/PrettyKillah67696969/dermo.git
+cd dermo/WebServer
+dotnet run
+
+В Postman: POST http://localhost:8080/ → сайт.
+Вход adm / 321321mistral
