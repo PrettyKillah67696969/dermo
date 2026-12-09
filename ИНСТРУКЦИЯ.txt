@@ -1,6 +1,6 @@
-git clone https://github.com/PrettyKillah67696969/dermo.git
-cd dermo/Web
-dotnet run
-
-В Postman: POST http://localhost:8080/ → сайт.
-Вход adm / 321321mistral
+1. Импортировать database.sql в MySQL. Скрипт создаёт базу dobrota и таблицы user, to_do, stori.
+2. Веб-сервер: dotnet run --project Web
+3. Открыть http://localhost:8080/
+4. Вход: логин adm, пароль 321321mistral
+5. Postman: POST http://localhost:8080/api/auth, тело {"login":"adm","password":"321321mistral"}
+6. Взять token из ответа и отправлять его в заголовке Authorization: Bearer <token> для /api/todos

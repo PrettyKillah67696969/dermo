@@ -22,20 +22,21 @@
             buttonDeleted = new Button();
             buttonchange = new Button();
             buttonsave = new Button();
-            colTodoId = new DataGridViewTextBoxColumn();
-            rowNumber = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // dataGridView1
             // 
+            dataGridView1.AllowUserToAddRows = false;
             dataGridView1.BackgroundColor = Color.Linen;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { colTodoId, rowNumber });
             dataGridView1.Location = new Point(12, 21);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersWidth = 46;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(580, 336);
             dataGridView1.TabIndex = 0;
+            dataGridView1.RowPostPaint += dataGridView1_RowPostPaint;
             // 
             // buttonadd
             // 
@@ -81,20 +82,6 @@
             buttonsave.UseVisualStyleBackColor = false;
             buttonsave.Click += buttonsave_Click;
             // 
-            // colTodoId
-            // 
-            colTodoId.HeaderText = "№";
-            colTodoId.Name = "colTodoId";
-            colTodoId.ReadOnly = true;
-            colTodoId.Visible = false;
-            // 
-            // rowNumber
-            // 
-            rowNumber.HeaderText = "№ ";
-            rowNumber.Name = "rowNumber";
-            rowNumber.ReadOnly = true;
-            rowNumber.Visible = false;
-            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -107,7 +94,7 @@
             Controls.Add(buttonadd);
             Controls.Add(dataGridView1);
             Name = "Form2";
-            Text = "Form2";
+            Text = "Задачи";
             Load += Form2_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
@@ -120,10 +107,5 @@
         private Button buttonDeleted;
         private Button buttonchange;
         private Button buttonsave;
-        private DataGridViewTextBoxColumn colName;
-        private DataGridViewTextBoxColumn colText;
-        private DataGridViewTextBoxColumn colCreatedAt;
-        private DataGridViewTextBoxColumn colTodoId;
-        private DataGridViewTextBoxColumn rowNumber;
     }
 }
