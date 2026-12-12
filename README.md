@@ -1,45 +1,40 @@
-### WebTask API
+# dermo
 
-Веб-сервер на C# (.NET 8) с задачами и стори. Сайт открывается через POST-запрос, API тестируется в Postman.
+Учебный проект: десктопный клиент на WinForms и веб-сервер на HttpListener, общая база MySQL.
 
-### Быстрый старт
+## Состав
 
-```
-git clone https://github.com/PrettyKillah67696969/dermo.git
-cd dermo/Web
-dotnet run
-```
+- `Desktop/DANILKA_RUDIK_DANILAKA` — WinForms: вход, список задач, добавление, удаление, изменение.
+- `Web` — сервер: отдаёт страницу с тем же функционалом и REST API.
+- `database.sql` — схема и тестовые данные.
+- `dermo.sln` — решение с обоими проектами.
 
-Сервер запустится на `http://localhost:8080/`.
+## Запуск
 
-Вход: логин `adm`, пароль `321321mistral`.
+1. MySQL 8, импортировать `database.sql` — создаёт базу `dobrota` с таблицами `user`, `to_do`, `stori`.
+2. Веб: `dotnet run --project Web`, открыть http://localhost:8080/
+3. Десктоп: открыть `dermo.sln` в Visual Studio и запустить `DANILKA_RUDIK_DANILAKA`.
 
-Подробная инструкция — в файле `ИНСТРУКЦИЯ.txt`.
+Вход в обоих клиентах: `adm` / `321321mistral`.
 
-### Структура
+Строка подключения по умолчанию — `server=localhost;user=root;password=root;database=dobrota;`.
+Для веб-сервера её можно заменить переменной окружения `DERMO_DB`. Если MySQL недоступен,
+сервер работает с задачами в памяти и сообщает об этом при старте.
 
-```
-Web/                     # веб-сервер и API
-├── Program.cs           # сервер и API
-├── EmbeddedSite.cs
-├── WebServer.csproj
-├── wwwroot/index.html   # сайт
-└── database.sql         # MySQL: user, to_do, stori
-
-Desktop/                 # десктопный клиент (WinForms)
-└── DANILKA_RUDIK_DANILAKA/
-
-Todo/                    # отчёт
-└── Отчёт.docx
-```
-
-### Эндпоинты API
+## API
 
 | Метод | URL | Описание |
 |---|---|---|
-| POST | `/` | Отдаёт сайт (HTML) |
-| POST | `/api/auth` | Вход, возвращает токен |
-| GET | `/api/todos` | Список задач (нужен токен) |
-| POST | `/api/todos` | Добавить задачу (нужен токен) |
-| PUT | `/api/todos/{id}` | Изменить задачу (нужен токен) |
-| DELETE | `/api/todos/{id}` | Удалить задачу (нужен токен) |
+| GET, POST | `/` | страница |
+| POST | `/api/auth` | вход, возвращает токен |
+| POST | `/api/logout` | отзывает токен |
+| GET | `/api/todos` | список задач |
+| POST | `/api/todos` | добавить задачу |
+| PUT | `/api/todos/{id}` | изменить задачу |
+| DELETE | `/api/todos/{id}` | удалить задачу |
+
+Запросы к `/api/todos` требуют заголовок `Authorization: Bearer <token>`. Токен действует 8 часов.
+
+Проверка в Postman: `POST http://localhost:8080/api/auth` с телом
+`{"login":"adm","password":"321321mistral"}`, затем `GET http://localhost:8080/api/todos`
+с заголовком `Authorization: Bearer <полученный токен>`.

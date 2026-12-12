@@ -1,21 +1,15 @@
-﻿using System;
-using System.Windows.Forms;
+﻿using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
 namespace DANILKA_RUDIK_DANILAKA
 {
     public partial class Form1 : Form
     {
-        string connString = "server=localhost;user=root;password=root;database=dobrota;";
+        private const string ConnectionString = "server=localhost;user=root;password=root;database=dobrota;";
 
         public Form1()
         {
             InitializeComponent();
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            // пусто — но метод существует, ошибка дизайнера уйдёт
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -23,49 +17,49 @@ namespace DANILKA_RUDIK_DANILAKA
             string login = textBox1.Text.Trim();
             string password = textBox2.Text.Trim();
 
-            if (login == "" || password == "")
+            if (login.Length == 0 || password.Length == 0)
             {
-                MessageBox.Show("Введи логин и пароль!");
+                MessageBox.Show("Введи логин и пароль.");
                 return;
             }
 
             try
             {
-                using (MySqlConnection conn = new MySqlConnection(connString))
+                using var connection = new MySqlConnection(ConnectionString);
+                connection.Open();
+
+                using var command = new MySqlCommand(
+                    "SELECT user_id, is_admin, is_blocked FROM user WHERE login = @login AND passwodl = @password",
+                    connection);
+                command.Parameters.AddWithValue("@login", login);
+                command.Parameters.AddWithValue("@password", password);
+
+                using var reader = command.ExecuteReader();
+
+                if (!reader.Read())
                 {
-                    conn.Open();
-
-                    string query = "SELECT user_id, is_admin, is_blocked FROM user WHERE login = @login AND passwodl = @password";
-                    MySqlCommand cmd = new MySqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@login", login);
-                    cmd.Parameters.AddWithValue("@password", password);
-
-                    MySqlDataReader reader = cmd.ExecuteReader();
-                    if (reader.Read())
-                    {
-                        bool isBlocked = Convert.ToBoolean(reader["is_blocked"]);
-                        if (isBlocked)
-                        {
-                            MessageBox.Show("Аккаунт заблокирован!");
-                            return;
-                        }
-
-                        bool isAdmin = Convert.ToBoolean(reader["is_admin"]);
-                        MessageBox.Show("Вход выполнен! Админ: " + isAdmin);
-
-                        Form2 frm = new Form2();
-                        frm.Show();
-                        this.Hide();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Неверный логин или пароль!");
-                    }
+                    MessageBox.Show("Неверный логин или пароль.");
+                    return;
                 }
+
+                if (Convert.ToBoolean(reader["is_blocked"]))
+                {
+                    MessageBox.Show("Аккаунт заблокирован.");
+                    return;
+                }
+
+                bool isAdmin = Convert.ToBoolean(reader["is_admin"]);
+                reader.Close();
+
+                MessageBox.Show(isAdmin ? "Вход выполнен, роль: администратор." : "Вход выполнен.");
+
+                var form = new Form2();
+                form.Show();
+                Hide();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка: " + ex.Message);
+                MessageBox.Show("Ошибка подключения к базе: " + ex.Message);
             }
         }
     }

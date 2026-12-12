@@ -78,7 +78,7 @@
             button1.Name = "button1";
             button1.Size = new Size(56, 26);
             button1.TabIndex = 4;
-            button1.Text = "log out";
+            button1.Text = "Войти";
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
@@ -94,8 +94,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "Form1";
-            Text = "Form1";
-            Load += Form1_Load;
+            Text = "Вход";
             ResumeLayout(false);
             PerformLayout();
         }

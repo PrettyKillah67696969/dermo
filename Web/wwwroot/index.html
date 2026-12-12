@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Form1</title>
+<title>Задачи</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -63,8 +63,7 @@
   button:active { background: #C9742F; }
   .btnright { display: flex; justify-content: flex-end; margin-top: 22px; }
   .error { color: #B22222; font-size: 13px; margin-top: 12px; min-height: 18px; }
-  .hidden { display: none; }
-  /* ===== Форма задач (как Form2) ===== */
+  /* Таблица задач */
   .win2 {
     background: #DEB887;
     border: 2px solid #C09A6C;
@@ -115,7 +114,7 @@
 </style>
 </head>
 <body>
-  <!-- Форма входа (как Form1) -->
+  <!-- Вход -->
   <div id="loginPage" class="win">
     <h1>Вход</h1>
     <div class="row">
@@ -132,7 +131,7 @@
     <div id="loginError" class="error"></div>
   </div>
 
-  <!-- Форма задач (как Form2) -->
+  <!-- Задачи -->
   <div id="todoPage" class="win2 hidden">
     <div class="tablewrap">
       <div class="tablehead">
@@ -206,6 +205,9 @@
   }
 
   document.getElementById('logoutBtn').addEventListener('click', function () {
+    if (token) {
+      fetch(API + '/api/logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } }).catch(function () { });
+    }
     token = null;
     todoPage.classList.add('hidden');
     loginPage.classList.remove('hidden');
